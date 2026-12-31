@@ -87,6 +87,12 @@ function createReference(tag, { description, members, parts, slots }) {
 	return reference
 }
 
+async function showLinks() {
+	const links = await (await fetch('./links.json')).json()
+	links.sort((a, b) => a.label.localeCompare(b.label))
+	byId('links').append(...links.flatMap(({ label, address }, index) => [index ? ' · ' : '', create('sb-link', { to: address, textContent: label })]))
+}
+
 function createMenu(sections) {
 	return create('sb-drawer-list', {}, ...sections.map(section => create('sb-drawer-item', {
 		to: `#${section.id}`,
@@ -144,4 +150,5 @@ async function showDocumentation() {
 }
 
 setUpTheme()
+showLinks()
 showDocumentation()
