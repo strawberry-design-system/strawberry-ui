@@ -1,6 +1,7 @@
 :root,
 [data-theme='light'] {
-	color-scheme: light;
+	/* With `only`, browsers that darken pages on their own leave the colors of this theme alone */
+	color-scheme: only light;
 
 	--sb-color-accent: var(--sb-palette-brand-dark);
 	--sb-color-accent-hover: var(--sb-palette-brand-low);
