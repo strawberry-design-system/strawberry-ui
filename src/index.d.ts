@@ -31,6 +31,7 @@ declare class SbFormElement extends HTMLElement {
 /** Dispatches `input` and `change` when the user toggles it */
 declare class SbCheckableElement extends SbFormElement {
 	checked: boolean
+	/** The text beside it. For more than text, use the content of the element */
 	label: string
 	required: boolean
 	value: string
@@ -45,6 +46,7 @@ declare class SbDialogElement extends HTMLElement {
 
 declare class SbNavItemElement extends HTMLElement {
 	to: string | null
+	/** Whether it is the current page */
 	selected: boolean
 }
 
@@ -52,15 +54,19 @@ declare class SbNavItemElement extends HTMLElement {
 export class Avatar extends HTMLElement {
 	/** Also what screen readers announce */
 	name: string
+	/** The address of the image */
 	src: string | null
 	size: Size
 }
 
+/** The text is the content of the element */
 export class Button extends SbFormElement {
 	variant: ButtonVariant
 	tone: Tone
 	size: Size
+	/** What it does in a form */
 	type: 'submit' | 'button' | 'reset'
+	/** With no text beside it, the button also needs an `aria-label` */
 	icon: IconName
 	iconPosition: 'start' | 'end'
 	fullWidth: boolean
@@ -68,11 +74,13 @@ export class Button extends SbFormElement {
 	/** What screen readers announce while loading */
 	loadingLabel: string
 	value: string
+	/** With an address, it is a link instead of a button */
 	to: string | null
 	target: string | null
 	rel: string | null
 }
 
+/** A border around the content, which brings its own padding */
 export class Card extends HTMLElement {
 	fullWidth: boolean
 }
@@ -84,10 +92,14 @@ export class Checkbox extends SbCheckableElement {}
  * Only the filter can be checked, and dispatches `input` and `change`
  */
 export class Chip extends SbCheckableElement {
+	/** Whether it only shows something, can be checked or is a link */
 	type: 'default' | 'filter' | 'link'
 	icon: IconName
+	/** Only for the default type */
 	deletable: boolean
+	/** What screen readers announce on the delete button */
 	deleteLabel: string
+	/** Only for the link */
 	to: string | null
 	target: string | null
 	rel: string | null
@@ -101,25 +113,33 @@ export class Drawer extends SbDialogElement {
 	placement: Placement
 }
 
+/** A link of the list */
 export class DrawerItem extends SbNavItemElement {}
 
+/** The list of links of a drawer */
 export class DrawerList extends HTMLElement {}
 
+/** Gives a label, a helper text and an error message to the control inside it */
 export class Field extends HTMLElement {
 	label: string
 	required: boolean
 	helperText: string
 	error: boolean
+	/** Takes the place of the helper text while `error` is on */
 	errorMessage: string
 	fullWidth: boolean
 }
 
 export class Heading extends HTMLElement {
+	/** The level, for screen readers and search engines */
 	as: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
+	/** The look, which is independent from the level */
 	size: 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge' | 'xxlarge' | 'xxxlarge'
 }
 
+/** Decorative, unless it has an `aria-label` */
 export class Icon extends HTMLElement {
+	/** One of the included icons, or of the ones added with `registerIcons` */
 	name: IconName
 }
 
@@ -135,7 +155,9 @@ export class Modal extends SbDialogElement {}
 export class Pagination extends HTMLElement {
 	current: number
 	total: number
+	/** How many pages to show on each side of the current one */
 	siblings: number
+	/** How many pages to show together near the start and the end */
 	boundaries: number
 	disabled: boolean
 	previousLabel: string
@@ -194,22 +216,27 @@ export class SelectField extends SbFormElement {
 	size: Size
 	helperText: string
 	error: boolean
+	/** Takes the place of the helper text while `error` is on */
 	errorMessage: string
 	fullWidth: boolean
 }
 
 export class Spinner extends HTMLElement {
 	size: Size | 'xlarge'
+	/** Any CSS color */
 	color: string | null
 }
 
 export class Switch extends SbCheckableElement {}
 
+/** A link of the tabs */
 export class Tab extends SbNavItemElement {}
 
+/** A line of links to other pages */
 export class Tabs extends HTMLElement {}
 
 export class Text extends HTMLElement {
+	/** Without one, the text keeps the size of its surroundings */
 	size: Size | null
 }
 
@@ -221,9 +248,11 @@ export class TextField extends SbFormElement {
 	placeholder: string
 	helperText: string
 	error: boolean
+	/** Takes the place of the helper text while `error` is on */
 	errorMessage: string
 	fullWidth: boolean
 	readonly: boolean
+	/** As in the native input, for the types that are text */
 	type: string
 	autocomplete: string | null
 	inputmode: string | null
@@ -235,8 +264,9 @@ export class TextField extends SbFormElement {
 	step: string | null
 }
 
-/** Dispatches `show` and `hide` */
+/** Appears when the pointer or the focus is on its content. Dispatches `show` and `hide` */
 export class Tooltip extends HTMLElement {
+	/** Also the description of the first element inside */
 	text: string
 	placement: Placement
 }
