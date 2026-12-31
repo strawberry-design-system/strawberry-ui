@@ -529,7 +529,7 @@ test('avatar shows the initials until there is an image', async () => {
 	const image = inner(avatar, 'img')
 	const visible = () => [...inner(avatar, '.avatar').children].filter(element => !element.hidden).map(element => element.localName)
 	equal([visible(), inner(avatar, '.initials').textContent], [['span'], 'AS'])
-	avatar.src = '../demo/favicon.svg'
+	avatar.src = '../docs/favicon.svg'
 	equal(visible(), ['span'])
 	await next(image, 'load')
 	equal(visible(), ['img'])

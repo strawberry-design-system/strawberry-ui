@@ -203,11 +203,11 @@ With `prefers-reduced-motion`, the transitions are removed, and the spinner and 
 
 ## Testing with a screen reader
 
-The tests don't replace it. With NVDA, VoiceOver or Orca on, and without looking at the screen, go through the [`demo`](../demo):
+The tests don't replace it. With NVDA, VoiceOver or Orca on, and without looking at the screen, go through the [documentation](https://strawberry-design-system.github.io/strawberry-ui/):
 
-1. Move with Tab through the whole page. Each control has to be announced with its name, its role and its state.
-2. In the form, open the select, change the option and close it with Escape. Each option has to be announced while the arrows move.
-3. Go to the email field. Its error has to be announced with it.
+1. Move with Tab through the examples. Each control has to be announced with its name, its role and its state.
+2. Open the select field, change the option and close it with Escape. Each option has to be announced while the arrows move.
+3. Go to the email example of the text field. Its error has to be announced with it.
 4. Change the radio button with the arrows, and toggle the checkbox and the switch. The new state has to be announced.
 5. Go to the button with the tooltip. "Juicy!" has to be announced after its name.
 6. Open the modal and the drawer. Their names have to be announced, the reading can't leave them, and Escape has to go back to the button that opened them.

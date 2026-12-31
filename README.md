@@ -66,7 +66,7 @@ To load only what you use, import the components one by one:
 import '/strawberry-ui/src/components/button/sb-button.js'
 ```
 
-[The documentation](https://strawberry-design-system.github.io/strawberry-ui/) has examples of every component, with its properties, events, slots and parts, and [the demo](https://strawberry-design-system.github.io/strawberry-ui/demo/) shows them together.
+[The documentation](https://strawberry-design-system.github.io/strawberry-ui/) has examples of every component, with its properties, events, slots and parts.
 
 - Each property is also an attribute in kebab-case: `fullWidth` is `full-width`. Booleans are true when the attribute is present, whatever its value.
 - As in native inputs, the `value` and `checked` attributes are the initial state, and the properties are the current one.
@@ -115,7 +115,6 @@ python3 -m http.server
 ```
 
 - `/docs/` is the documentation. The examples are in its `index.html`, and the tables are read from `src/index.d.ts` and from the components when the page opens, so describe the properties there.
-- `/demo/` shows every component.
 - `/test/` runs the tests in the browser that opens it. The result is in the page and in its title.
 
 The tests simulate the events, so they don't cover what only a real keyboard or mouse triggers, such as the Tab order.
