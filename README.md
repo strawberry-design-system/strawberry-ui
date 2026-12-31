@@ -82,12 +82,18 @@ React 19 sets properties and listens to custom events. Earlier versions only wri
 
 ## Themes
 
-The themes are `light`, the default, and `dark`. Set `data-theme` on any element to change it and everything inside it, or use the helpers, which also remember the choice:
+The themes are `light`, the default, and `dark`. Set `data-theme` on any element to change it and everything inside it, or use the helpers, which also remember the choice and, until there is one, follow the system:
 
 ```js
 import { restoreTheme, toggleTheme } from '/strawberry-ui/src/scripts/theme.js'
 
 restoreTheme()
+```
+
+A page with both themes should also say so in its `<head>`. Otherwise, some mobile browsers darken it on their own and change the colors:
+
+```html
+<meta name="color-scheme" content="light dark">
 ```
 
 Modules run after the page is parsed. To avoid a flash of the light theme, set `data-theme` on the server or in an inline script.
