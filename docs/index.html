@@ -3,6 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="color-scheme" content="light dark">
 	<meta name="description" content="Documentation of Strawberry UI, a library of framework-agnostic web components">
 	<title>Strawberry UI</title>
 	<link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -11,11 +12,15 @@
 	<link rel="stylesheet" href="./docs.css">
 	<!-- Before the page appears, to avoid a flash of the light theme -->
 	<script>
+		let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+
 		try {
-			document.documentElement.dataset.theme = localStorage.getItem('theme') ?? 'light'
+			theme = localStorage.getItem('theme') ?? theme
 		} catch {
-			// The storage can be blocked: the page stays in the light theme
+			// The storage can be blocked: the page follows the system
 		}
+
+		document.documentElement.dataset.theme = theme
 	</script>
 	<script type="module" src="../src/index.js"></script>
 	<script type="module" src="./docs.js"></script>
@@ -87,10 +92,12 @@ import '@strawberry-ui/elements'</code></pre>
 
 			<section id="themes">
 				<sb-heading size="xlarge">Themes</sb-heading>
-				<sb-text>The themes are <code>light</code>, the default, and <code>dark</code>. Set <code>data-theme</code> on any element to change it and everything inside it, or use the helpers, which also remember the choice:</sb-text>
+				<sb-text>The themes are <code>light</code>, the default, and <code>dark</code>. Set <code>data-theme</code> on any element to change it and everything inside it, or use the helpers, which also remember the choice and, until there is one, follow the system:</sb-text>
 <pre><code>import { restoreTheme, toggleTheme } from '@strawberry-ui/elements/theme'
 
 restoreTheme()</code></pre>
+				<sb-text>A page with both themes should also say so, before its styles load. Otherwise, some mobile browsers darken it on their own and change the colors:</sb-text>
+<pre><code>&lt;meta name="color-scheme" content="light dark"></code></pre>
 				<sb-text>To customize the look, redefine the <code>--sb-*</code> custom properties, which are in <sb-link to="https://github.com/strawberry-design-system/strawberry-ui/tree/main/src/styles">src/styles</sb-link>. For what they don't cover, each component lists the parts that <code>::part()</code> reaches. The font is Poppins, which the page has to load.</sb-text>
 			</section>
 

@@ -777,6 +777,28 @@ test('the documentation reads the options, the defaults and what is not in the p
 	equal(describe('sb-modal', 'show()'), ['void', null, null])
 })
 
+test('without a saved theme, restores the one of the page or of the system', () => {
+	const { getTheme, restoreTheme } = library
+	const { dataset } = document.documentElement
+	const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+	const other = system === 'dark' ? 'light' : 'dark'
+	const saved = localStorage.getItem('theme')
+
+	try {
+		localStorage.removeItem('theme')
+		delete dataset.theme
+		restoreTheme()
+		const fromSystem = getTheme()
+		dataset.theme = other
+		restoreTheme()
+		// Following the system is not a choice, so it is not saved
+		equal([fromSystem, getTheme(), localStorage.getItem('theme')], [system, other, null])
+	} finally {
+		delete dataset.theme
+		if (saved !== null) localStorage.setItem('theme', saved)
+	}
+})
+
 test('the theme is applied, announced and restored', () => {
 	const { getTheme, restoreTheme, setTheme } = library
 	const saved = localStorage.getItem('theme')

@@ -16,6 +16,10 @@ function saveTheme(theme) {
 	}
 }
 
+function getSystemTheme() {
+	return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
 function readSavedTheme() {
 	try {
 		return localStorage.getItem(STORAGE_KEY)
@@ -44,8 +48,11 @@ export function toggleTheme() {
 	setTheme(getTheme() === 'dark' ? 'light' : 'dark')
 }
 
-// Applies the theme that setTheme saved in a previous visit, if any
+// Applies the theme that setTheme saved in a previous visit. Without one, it is the theme that the
+// page already has in data-theme or, if it has none, the one of the system
 export function restoreTheme() {
 	const theme = readSavedTheme()
+
 	if (THEMES.includes(theme)) applyTheme(theme)
+	else if (!THEMES.includes(document.documentElement.dataset.theme)) applyTheme(getSystemTheme())
 }
