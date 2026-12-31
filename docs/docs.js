@@ -89,6 +89,7 @@ function createReference(tag, { description, members, parts, slots }) {
 
 async function showLinks() {
 	const links = await (await fetch('./links.json')).json()
+	links.sort((a, b) => a.label.localeCompare(b.label))
 	byId('links').append(...links.flatMap(({ label, address }, index) => [index ? ' · ' : '', create('sb-link', { to: address, textContent: label })]))
 }
 
