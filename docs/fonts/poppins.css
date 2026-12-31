@@ -1,0 +1,21 @@
+/* The library only names the font: loading it is up to the page */
+@font-face {
+	font-display: swap;
+	font-family: 'Poppins';
+	font-weight: 400;
+	src: url('./poppins-400.woff2') format('woff2');
+}
+
+@font-face {
+	font-display: swap;
+	font-family: 'Poppins';
+	font-weight: 600;
+	src: url('./poppins-600.woff2') format('woff2');
+}
+
+@font-face {
+	font-display: swap;
+	font-family: 'Poppins';
+	font-weight: 800;
+	src: url('./poppins-800.woff2') format('woff2');
+}
