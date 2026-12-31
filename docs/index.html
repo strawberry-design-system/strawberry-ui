@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Documentation of Strawberry UI, a library of framework-agnostic web components">
+	<title>Strawberry UI</title>
+	<link rel="icon" href="../demo/favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="../src/styles/index.css">
+	<link rel="stylesheet" href="../demo/fonts/poppins.css">
+	<link rel="stylesheet" href="./docs.css">
+	<!-- Before the page appears, to avoid a flash of the light theme -->
+	<script>
+		try {
+			document.documentElement.dataset.theme = localStorage.getItem('theme') ?? 'light'
+		} catch {
+			// The storage can be blocked: the page stays in the light theme
+		}
+	</script>
+	<script type="module" src="../src/index.js"></script>
+	<script type="module" src="./docs.js"></script>
+</head>
+<body>
+	<header class="bar">
+		<sb-button id="open-menu" size="small" variant="outline" tone="neutral">Menu</sb-button>
+		<a class="brand" href="#introduction" aria-label="Strawberry UI">
+			<img src="../demo/favicon.svg" alt="" width="32" height="32">
+			<span>Strawberry UI</span>
+		</a>
+		<sb-switch id="theme" label="Dark theme"></sb-switch>
+	</header>
+
+	<div class="layout">
+		<nav id="sidebar" aria-label="Sections"></nav>
+
+		<main>
+			<section id="introduction">
+				<sb-heading as="h1" size="xxxlarge">Strawberry UI</sb-heading>
+				<sb-text>Web components with a juicy strawberry touch. They work in HTML, React, Vue, Svelte, Angular or anything else that renders to the DOM, with no dependencies and no build step.</sb-text>
+				<sb-text><sb-link to="../demo/">Demo</sb-link> · <sb-link to="https://github.com/strawberry-design-system/strawberry-ui">GitHub</sb-link> · <sb-link to="https://www.npmjs.com/package/@strawberry-ui/elements">npm</sb-link></sb-text>
+			</section>
+
+			<section id="installation">
+				<sb-heading size="xlarge">Installation</sb-heading>
+				<sb-text>With npm, and a bundler that accepts CSS:</sb-text>
+				<pre><code>npm install @strawberry-ui/elements</code></pre>
+<pre><code>import '@strawberry-ui/elements/styles.css'
+import '@strawberry-ui/elements'</code></pre>
+				<sb-text>Without a package manager, copy the <code>src</code> folder, or add the repository as a submodule, and load it from the page:</sb-text>
+<pre><code>&lt;link rel="stylesheet" href="/strawberry-ui/src/styles/index.css">
+&lt;script type="module" src="/strawberry-ui/src/index.js">&lt;/script></code></pre>
+				<sb-text>Each component can also be loaded alone, such as <code>components/button/sb-button.js</code>.</sb-text>
+			</section>
+
+			<section id="usage">
+				<sb-heading size="xlarge">Usage</sb-heading>
+				<ul>
+					<li>Each property is also an attribute in kebab-case: <code>fullWidth</code> is <code>full-width</code>. Booleans are true when the attribute is present, whatever its value.</li>
+					<li>As in native inputs, the <code>value</code> and <code>checked</code> attributes are the initial state, and the properties are the current one.</li>
+					<li><code>variant</code> is the shape of a component, and <code>tone</code> is what it indicates.</li>
+					<li>A value outside the accepted ones reads as the default, without a message in the console.</li>
+					<li>In React, use the version 19 or later. The earlier ones only write attributes, so <code>disabled={false}</code> counts as true.</li>
+				</ul>
+			</section>
+
+			<section id="forms">
+				<sb-heading size="xlarge">Forms</sb-heading>
+				<sb-text>The fields work inside a <code>&lt;form></code>: they are submitted, validated, reset and disabled with it. They also have what a native field has: <code>form</code>, <code>validity</code>, <code>validationMessage</code>, <code>willValidate</code>, <code>checkValidity()</code>, <code>reportValidity()</code> and <code>setCustomValidity()</code>.</sb-text>
+				<template>
+					<form id="order">
+						<sb-text-field name="name" label="Name" required></sb-text-field>
+						<sb-checkbox name="gift" label="It is a gift"></sb-checkbox>
+						<sb-button>Order</sb-button>
+						<output></output>
+					</form>
+
+					<script type="module">
+						const form = document.querySelector('#order')
+
+						form.addEventListener('submit', event => {
+							event.preventDefault()
+							form.querySelector('output').textContent = JSON.stringify(Object.fromEntries(new FormData(form)))
+						})
+					</script>
+				</template>
+			</section>
+
+			<section id="themes">
+				<sb-heading size="xlarge">Themes</sb-heading>
+				<sb-text>The themes are <code>light</code>, the default, and <code>dark</code>. Set <code>data-theme</code> on any element to change it and everything inside it, or use the helpers, which also remember the choice:</sb-text>
+<pre><code>import { restoreTheme, toggleTheme } from '@strawberry-ui/elements/theme'
+
+restoreTheme()</code></pre>
+				<sb-text>To customize the look, redefine the <code>--sb-*</code> custom properties, which are in <sb-link to="https://github.com/strawberry-design-system/strawberry-ui/tree/main/src/styles">src/styles</sb-link>. For what they don't cover, each component lists the parts that <code>::part()</code> reaches. The font is Poppins, which the page has to load.</sb-text>
+			</section>
+
+			<section id="accessibility">
+				<sb-heading size="xlarge">Accessibility</sb-heading>
+				<sb-text>The <sb-link to="https://github.com/strawberry-design-system/strawberry-ui/blob/main/docs/accessibility.md">accessibility guide</sb-link> has the keys, the roles, the names that each component needs and the known limitations.</sb-text>
+			</section>
+
+			<section id="avatar" data-tags="sb-avatar">
+				<sb-heading size="xlarge">Avatar</sb-heading>
+				<template>
+					<sb-avatar name="Ana Souza" size="small"></sb-avatar>
+					<sb-avatar name="Ana Souza"></sb-avatar>
+					<sb-avatar name="Strawberry" src="../demo/favicon.svg" size="large"></sb-avatar>
+					<sb-avatar></sb-avatar>
+				</template>
+			</section>
+
+			<section id="button" data-tags="sb-button">
+				<sb-heading size="xlarge">Button</sb-heading>
+				<template>
+					<sb-button>Filled</sb-button>
+					<sb-button variant="outline">Outline</sb-button>
+					<sb-button variant="ghost">Ghost</sb-button>
+				</template>
+				<template>
+					<sb-button tone="accent">Accent</sb-button>
+					<sb-button tone="neutral">Neutral</sb-button>
+					<sb-button tone="positive">Positive</sb-button>
+					<sb-button tone="warning">Warning</sb-button>
+					<sb-button tone="negative">Negative</sb-button>
+				</template>
+				<template>
+					<sb-button size="small">Small</sb-button>
+					<sb-button icon="arrow-right" icon-position="end">With icon</sb-button>
+					<sb-button icon="x" aria-label="Close"></sb-button>
+					<sb-button loading>Loading</sb-button>
+					<sb-button disabled>Disabled</sb-button>
+					<sb-button to="#button">Link</sb-button>
+				</template>
+			</section>
+
+			<section id="card" data-tags="sb-card">
+				<sb-heading size="xlarge">Card</sb-heading>
+				<template>
+					<sb-card>
+						<sb-text style="padding: 24px">Strawberry</sb-text>
+					</sb-card>
+				</template>
+			</section>
+
+			<section id="checkbox" data-tags="sb-checkbox">
+				<sb-heading size="xlarge">Checkbox</sb-heading>
+				<template>
+					<sb-checkbox label="Accept the terms" checked></sb-checkbox>
+					<sb-checkbox label="Disabled" disabled></sb-checkbox>
+				</template>
+			</section>
+
+			<section id="chip" data-tags="sb-chip">
+				<sb-heading size="xlarge">Chip</sb-heading>
+				<template>
+					<sb-chip>Default</sb-chip>
+					<sb-chip type="filter" checked>Filter</sb-chip>
+					<sb-chip type="link" to="#chip">Link</sb-chip>
+					<sb-chip id="berry" deletable>Deletable</sb-chip>
+
+					<script type="module">
+						document.querySelector('#berry').addEventListener('delete', event => event.target.remove())
+					</script>
+				</template>
+			</section>
+
+			<section id="divider" data-tags="sb-divider">
+				<sb-heading size="xlarge">Divider</sb-heading>
+				<template>
+					<sb-divider></sb-divider>
+				</template>
+			</section>
+
+			<section id="drawer" data-tags="sb-drawer sb-drawer-list sb-drawer-item">
+				<sb-heading size="xlarge">Drawer</sb-heading>
+				<template>
+					<sb-button id="open-example-drawer">Open drawer</sb-button>
+					<sb-drawer id="example-drawer" aria-label="Menu" placement="right">
+						<sb-drawer-list>
+							<sb-drawer-item to="#drawer" selected>Home</sb-drawer-item>
+							<sb-drawer-item to="#drawer">About</sb-drawer-item>
+						</sb-drawer-list>
+					</sb-drawer>
+
+					<script type="module">
+						const drawer = document.querySelector('#example-drawer')
+						document.querySelector('#open-example-drawer').addEventListener('click', () => drawer.show())
+					</script>
+				</template>
+			</section>
+
+			<section id="field" data-tags="sb-field">
+				<sb-heading size="xlarge">Field</sb-heading>
+				<template>
+					<sb-field label="Notes" helper-text="Up to 200 characters">
+						<textarea maxlength="200" rows="3"></textarea>
+					</sb-field>
+				</template>
+			</section>
+
+			<section id="heading" data-tags="sb-heading">
+				<sb-heading size="xlarge">Heading</sb-heading>
+				<template>
+					<sb-heading as="h3" size="xxlarge">Strawberry</sb-heading>
+					<sb-heading as="h4">Raspberry</sb-heading>
+				</template>
+			</section>
+
+			<section id="icon" data-tags="sb-icon">
+				<sb-heading size="xlarge">Icon</sb-heading>
+				<template>
+					<sb-icon name="search"></sb-icon>
+					<sb-icon name="user"></sb-icon>
+					<sb-icon name="star-filled" aria-label="Favorite"></sb-icon>
+				</template>
+			</section>
+
+			<section id="link" data-tags="sb-link">
+				<sb-heading size="xlarge">Link</sb-heading>
+				<template>
+					<sb-link to="#link">Read more</sb-link>
+				</template>
+			</section>
+
+			<section id="modal" data-tags="sb-modal">
+				<sb-heading size="xlarge">Modal</sb-heading>
+				<template>
+					<sb-button id="open-modal">Open modal</sb-button>
+					<sb-modal id="modal-example" aria-label="Example">
+						<div style="padding: 24px">
+							<sb-text>Escape or a click outside closes it.</sb-text>
+							<sb-button id="close-modal">Close</sb-button>
+						</div>
+					</sb-modal>
+
+					<script type="module">
+						const modal = document.querySelector('#modal-example')
+						document.querySelector('#open-modal').addEventListener('click', () => modal.show())
+						document.querySelector('#close-modal').addEventListener('click', () => modal.close())
+					</script>
+				</template>
+			</section>
+
+			<section id="pagination" data-tags="sb-pagination">
+				<sb-heading size="xlarge">Pagination</sb-heading>
+				<template>
+					<sb-pagination total="20" current="8"></sb-pagination>
+				</template>
+			</section>
+
+			<section id="progress" data-tags="sb-progress">
+				<sb-heading size="xlarge">Progress</sb-heading>
+				<template>
+					<sb-progress value="60" show-label></sb-progress>
+					<sb-progress tone="positive"></sb-progress>
+					<sb-progress variant="circular" value="40" show-label></sb-progress>
+				</template>
+			</section>
+
+			<section id="radio-button" data-tags="sb-radio-button">
+				<sb-heading size="xlarge">Radio button</sb-heading>
+				<template>
+					<sb-radio-button name="basket" value="small" label="Small" checked></sb-radio-button>
+					<sb-radio-button name="basket" value="large" label="Large"></sb-radio-button>
+				</template>
+			</section>
+
+			<section id="rating" data-tags="sb-rating">
+				<sb-heading size="xlarge">Rating</sb-heading>
+				<template>
+					<sb-rating value="3" aria-label="Taste"></sb-rating>
+					<sb-rating value="3.5" step="0.5" aria-label="Color"></sb-rating>
+					<sb-rating value="4.3" readonly aria-label="Average"></sb-rating>
+				</template>
+			</section>
+
+			<section id="scroller" data-tags="sb-scroller">
+				<sb-heading size="xlarge">Scroller</sb-heading>
+				<template>
+					<sb-scroller aria-label="Berries">
+						<sb-card style="width: 200px"><sb-text style="padding: 24px">Strawberry</sb-text></sb-card>
+						<sb-card style="width: 200px"><sb-text style="padding: 24px">Raspberry</sb-text></sb-card>
+						<sb-card style="width: 200px"><sb-text style="padding: 24px">Blueberry</sb-text></sb-card>
+						<sb-card style="width: 200px"><sb-text style="padding: 24px">Blackberry</sb-text></sb-card>
+						<sb-card style="width: 200px"><sb-text style="padding: 24px">Cranberry</sb-text></sb-card>
+						<sb-card style="width: 200px"><sb-text style="padding: 24px">Gooseberry</sb-text></sb-card>
+					</sb-scroller>
+				</template>
+			</section>
+
+			<section id="search-bar" data-tags="sb-search-bar">
+				<sb-heading size="xlarge">Search bar</sb-heading>
+				<template>
+					<sb-search-bar placeholder="Search berries"></sb-search-bar>
+				</template>
+			</section>
+
+			<section id="select-field" data-tags="sb-select-field">
+				<sb-heading size="xlarge">Select field</sb-heading>
+				<template>
+					<sb-select-field label="Berry" placeholder="Pick one">
+						<option value="strawberry">Strawberry</option>
+						<option value="raspberry">Raspberry</option>
+						<option value="blueberry" disabled>Blueberry</option>
+					</sb-select-field>
+				</template>
+			</section>
+
+			<section id="spinner" data-tags="sb-spinner">
+				<sb-heading size="xlarge">Spinner</sb-heading>
+				<template>
+					<sb-spinner size="small"></sb-spinner>
+					<sb-spinner></sb-spinner>
+					<sb-spinner size="large"></sb-spinner>
+					<sb-spinner size="xlarge"></sb-spinner>
+				</template>
+			</section>
+
+			<section id="switch" data-tags="sb-switch">
+				<sb-heading size="xlarge">Switch</sb-heading>
+				<template>
+					<sb-switch label="Newsletter" checked></sb-switch>
+					<sb-switch label="Disabled" disabled></sb-switch>
+				</template>
+			</section>
+
+			<section id="tabs" data-tags="sb-tabs sb-tab">
+				<sb-heading size="xlarge">Tabs</sb-heading>
+				<template>
+					<sb-tabs>
+						<sb-tab to="#tabs" selected>Home</sb-tab>
+						<sb-tab to="#tabs">About</sb-tab>
+					</sb-tabs>
+				</template>
+			</section>
+
+			<section id="text" data-tags="sb-text">
+				<sb-heading size="xlarge">Text</sb-heading>
+				<template>
+					<sb-text size="large">Large</sb-text>
+					<sb-text size="medium">Medium</sb-text>
+					<sb-text size="small">Small</sb-text>
+				</template>
+			</section>
+
+			<section id="text-field" data-tags="sb-text-field">
+				<sb-heading size="xlarge">Text field</sb-heading>
+				<template>
+					<sb-text-field label="Name" helper-text="As in your documents" placeholder="Your name"></sb-text-field>
+					<sb-text-field label="Email" type="email" value="strawberry" error error-message="Invalid email"></sb-text-field>
+				</template>
+			</section>
+
+			<section id="tooltip" data-tags="sb-tooltip">
+				<sb-heading size="xlarge">Tooltip</sb-heading>
+				<template>
+					<sb-tooltip text="Juicy!">
+						<sb-button variant="outline">Strawberry</sb-button>
+					</sb-tooltip>
+				</template>
+			</section>
+		</main>
+	</div>
+
+	<sb-drawer id="drawer-menu" aria-label="Sections"></sb-drawer>
+</body>
+</html>

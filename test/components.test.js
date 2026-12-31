@@ -744,6 +744,39 @@ test('the accessibility guide covers every component', async () => {
 	equal(tags.filter(tag => !guide.includes(`\`${tag}\``)), [])
 })
 
+test('the documentation shows an example and the API of every component', async () => {
+	const { readApi } = await import('../docs/api.js')
+	const api = readApi(await (await fetch('../src/index.d.ts')).text())
+	const page = new DOMParser().parseFromString(await (await fetch('../docs/index.html')).text(), 'text/html')
+
+	const problems = Object.entries(api).flatMap(([tag, { members }]) => {
+		const section = page.querySelector(`section[data-tags~="${tag}"]`)
+		const hasExample = [...section?.querySelectorAll('template') ?? []].some(template => template.content.querySelector(tag))
+		const missing = Object.keys(customElements.get(tag).props).filter(prop => !members.some(({ name }) => name === prop))
+		const untyped = members.filter(({ type }) => !type).map(({ name }) => name)
+
+		return [...hasExample ? [] : ['example'], ...missing, ...untyped].map(problem => `${tag}: ${problem}`)
+	})
+
+	equal([Object.keys(api).length > 0, problems], [true, []])
+})
+
+test('the documentation reads the options, the defaults and what is not in the props', async () => {
+	const { readApi } = await import('../docs/api.js')
+	const api = readApi(await (await fetch('../src/index.d.ts')).text())
+	const describe = (tag, member) => {
+		const { type, default: defaultValue, attribute } = api[tag].members.find(({ name }) => name === member)
+		return [type, defaultValue, attribute]
+	}
+
+	equal(describe('sb-button', 'variant'), ["'filled' | 'outline' | 'ghost'", "'filled'", 'variant'])
+	equal(describe('sb-progress', 'tone'), ["'accent' | 'positive' | 'warning' | 'negative'", "'accent'", 'tone'])
+	equal(describe('sb-rating', 'step'), ['1 | 0.5', '1', 'step'])
+	equal(describe('sb-checkbox', 'checked'), ['boolean', null, 'checked'])
+	equal(describe('sb-select-field', 'options'), ['SelectOption[]', null, null])
+	equal(describe('sb-modal', 'show()'), ['void', null, null])
+})
+
 test('the theme is applied, announced and restored', () => {
 	const { getTheme, restoreTheme, setTheme } = library
 	const saved = localStorage.getItem('theme')
